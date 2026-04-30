@@ -47,6 +47,13 @@ prox flash
 
 «Supported on Proxmark3 Easy and similar devices»
 
+⚠️ Important Warning
+
+- "prox flash" only works on Proxmark3 Easy and compatible devices
+- Flashing firmware on unsupported devices may brick your Proxmark3
+
+Use at your own risk.
+
 Emulate tag from dump
 
 prox eml name.eml
