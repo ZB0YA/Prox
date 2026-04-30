@@ -1,19 +1,70 @@
-to install open shell config by typeing
+Prox – Proxmark3 Wrapper
+
+A simple wrapper for Proxmark3 that makes common tasks faster and easier.
+
+Features
+
+- Easy Proxmark3 updates ("prox update")
+- TCP connection support ("prox tcp")
+- USB connection support ("prox usb")
+- Quick firmware flashing ("prox flash")
+- Simple tag emulation ("prox eml")
+
+Installation
+
+Open your shell config:
+
 nano ~/.bashrc
-in terminal then past code at the bottom 
-to save type control+O and enter 
-then to exit Control+X
-then reboot to install or update 
-proxmark3 software type prox update 
-to connect to your proxmark3 
-via TCP on port 5000 type prox tcp 
-note requires UART TCP bridge 
-V2.1 only prox USB connects via USB serial 
-only works if only USB serial device 
-prox flash updates firmware 
-only works on proxmark3 easy and other generic pm3
-note /storage/emulated/0/NFC_RFID_dump has to exist for termux version to work 
+
+Paste the script at the bottom, then save:
+
+- Press "CTRL + O", then Enter
+- Press "CTRL + X" to exit
+
+Restart your terminal or reboot.
+
+Usage
+
+Update Proxmark3
+
+prox update
+
+Connect via TCP
+
+prox tcp
+
+«Requires UART TCP bridge V2.1»
+
+Connect via USB
+
+prox usb
+
+«Works only if Proxmark3 is the only USB serial device»
+
+Flash firmware
+
+prox flash
+
+«Supported on Proxmark3 Easy and similar devices»
+
+Emulate tag from dump
+
 prox eml name.eml
-emulates a MF classic tag
-from tag dump no need for manually inputing UID
-UID only 
+
+«Emulates a MIFARE Classic tag using a dump file (UID handled automatically)»
+
+Notes
+
+- For Termux:
+  /storage/emulated/0/NFC_RFID_dump
+  must exist.
+
+Why use Prox?
+
+Prox simplifies common Proxmark3 workflows into short, easy commands so you don’t have to remember complex syntax.
+
+---
+
+Status
+
+Active project – more features coming.
