@@ -47,6 +47,29 @@ prox() {
         echo "[=] Pulling latest changes..."
         git pull || return
 
+        # ---------------------------------------------------------------
+        # Termux/bionic libc fix: newer Termux ships a real
+        # pthread_spinlock_t in pthread_types.h, which conflicts with
+        # cmdparser.c's Android NDK shim (typedef pthread_mutex_t
+        # pthread_spinlock_t;) guarded by #ifdef __ANDROID__. Since
+        # git pull can bring this block back every time, disable it
+        # here before every build.
+        # ---------------------------------------------------------------
+        CMDPARSER="client/src/cmdparser.c"
+        if [ -f "$CMDPARSER" ] && grep -q "^#ifdef __ANDROID__$" "$CMDPARSER"; then
+            if ! grep -q "^#if 0 && defined(__ANDROID__)$" "$CMDPARSER"; then
+                echo "[=] Patching $CMDPARSER for Termux pthread_spinlock_t conflict..."
+                sed -i 's/^#ifdef __ANDROID__$/#if 0 \&\& defined(__ANDROID__)/' "$CMDPARSER"
+                if grep -q "^#if 0 && defined(__ANDROID__)$" "$CMDPARSER"; then
+                    echo "[+] Patch applied."
+                else
+                    echo "[!] Patch failed to apply, build may fail."
+                fi
+            else
+                echo "[=] Termux pthread_spinlock_t patch already applied."
+            fi
+        fi
+
         echo "[=] Building..."
         make clean && make host || return
 
