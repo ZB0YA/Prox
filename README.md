@@ -60,11 +60,19 @@ prox eml name.eml
 
 «Emulates a MIFARE Classic tag using a dump file (UID handled automatically)»
 
+dependantcys 
+
+git to install: sudo apt install git 
+make to install:sudo apt install make
+
 Notes
 
 - For Termux:
   /storage/emulated/0/NFC_RFID_dump
   must exist.
+
+- For Ubuntu:NFC_RFID_dump 
+must exist in home directory.
 
 Why use Prox?
 
