@@ -56,7 +56,7 @@ Use at your own risk.
 
 Emulate tag from dump
 
-prox eml name.eml
+prox eml name.eml note: UID only
 
 «Emulates a MIFARE Classic tag using a dump file (UID handled automatically)»
 
@@ -64,6 +64,8 @@ dependantcys
 
 git to install: sudo apt install git 
 make to install:sudo apt install make
+arm-none-eabi-gcc to install:sudo apt install gcc-arm-none-eabi
+
 
 Notes
 
